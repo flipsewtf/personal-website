@@ -44,8 +44,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         const mql = window.matchMedia('(prefers-color-scheme: dark)');
         const labels = { light: 'Light theme', system: 'System theme', dark: 'Dark theme' };
 
-        let direction = 'forward';
-
         const getMode = () => {
             const stored = localStorage.getItem(storageKey);
             return order.includes(stored) ? stored : 'system';
@@ -92,10 +90,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
             const i = order.indexOf(getMode());
 
-            if (i === 0) direction = 'forward';
-            if (i === order.length - 1) direction = 'backward';
-
-            const next = order[direction === 'forward' ? i + 1 : i - 1];
+            const next = order[(i + 1) % order.length];
             localStorage.setItem(storageKey, next);
             switchMode(next);
         });
