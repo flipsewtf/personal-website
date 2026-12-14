@@ -1,12 +1,13 @@
 ---
 //Header.astro
 import ThemeToggle from '@/components/base/ThemeToggle.astro';
+import NavDropdown from '@/components/base/NavDropdown.astro';
 
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (path: string) => current === path;
 ---
 
-<header>
+<header class="top">
     <ThemeToggle />
     <a class="home" href="/" aria-current={isActive('/') ? 'page' : undefined}>flipse.town</a>
     <p class="desc">It's a post-people-pleaser path, and it's rocky.</p>
@@ -16,17 +17,29 @@ const isActive = (path: string) => current === path;
             <li>
                 <a href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a>
             </li>
-            <li>
-                <a href="/now" aria-current={isActive('/now') ? 'page' : undefined}>Now</a>
-            </li>
+
             <li>
                 <a href="/weblog" aria-current={isActive('/weblog') ? 'page' : undefined}>Log</a>
             </li>
+
             <li>
-                <a href="/about" aria-current={isActive('/about') ? 'page' : undefined}>About</a>
+                <NavDropdown
+                    label="About"
+                    items={[
+                        { href: '/about', label: 'About me' },
+                        { href: '/uses', label: 'Uses' },
+                    ]}
+                />
             </li>
+
             <li>
-                <a href="/uses" aria-current={isActive('/uses') ? 'page' : undefined}>Uses</a>
+                <NavDropdown
+                    label="Resources"
+                    items={[
+                        { href: '/widgets', label: 'Widgets' },
+                        { href: '/bookmarks', label: 'Bookmarks' },
+                    ]}
+                />
             </li>
         </ul>
     </nav>
@@ -43,11 +56,13 @@ const isActive = (path: string) => current === path;
             'links';
         grid-template-columns: 1fr;
         align-items: center;
-        margin-block-end: clamp(3.25rem, 8vw, 6rem);
+        /* margin-block-end: clamp(3.25rem, 8vw, 6rem); */
     }
+
     :global(button.theme-toggle) {
         margin-left: auto;
     }
+
     .home {
         grid-area: home;
         font-family: var(--font-family--body);
@@ -87,7 +102,7 @@ const isActive = (path: string) => current === path;
         color: var(--text);
     }
 
-    @media (min-width: 46rem) {
+    @media (width >= 37rem) {
         header {
             grid-template-areas: 'home links theme' 'desc desc desc';
             grid-template-columns: auto 1fr auto;
@@ -100,6 +115,9 @@ const isActive = (path: string) => current === path;
 
         :global(button.theme-toggle) {
             margin-inline-start: var(--space-lg);
+        }
+        p.desc {
+            margin-block-start: var(--space-sm);
         }
     }
 </style>
