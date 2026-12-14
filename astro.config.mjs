@@ -9,7 +9,7 @@ export default defineConfig({
     integrations: [sitemap(), mdx()],
 
     devToolbar: {
-        enabled: false,
+        enabled: true,
     },
 
     server: {
