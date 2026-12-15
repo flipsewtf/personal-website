@@ -3,7 +3,9 @@
 
 import BaseHead from '@/components/base/BaseHead.astro';
 import Header from '@/components/base/Header.astro';
+import Sidebar from '@/components/base/Sidebar.astro';
 import Footer from '@/components/base/Footer.astro';
+import Tooltip from '@/components/base/Tooltip.astro';
 
 import { siteDescription } from '@/assets/data/site-desc';
 
@@ -26,13 +28,17 @@ const {
         />
     </head>
     <body>
+        <Tooltip />
         <div class="shell">
-            <Header />
             <main class:list={[mainClass]}>
+                <Header />
                 <section class="main-content" transition:animate="fade">
                     {!hasOwnTitle && pageTitle && <h1>{pageTitle}</h1>}
                     <slot />
                 </section>
+                <aside class="sidebar">
+                    <Sidebar />
+                </aside>
             </main>
             <Footer />
         </div>

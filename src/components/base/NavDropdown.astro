@@ -1,0 +1,144 @@
+---
+// NavDropdown.astro
+import { IconChevronDown } from '@tabler/icons-astro';
+
+interface Props {
+    label: string;
+    items: { href: string; label: string }[];
+}
+
+const { label, items } = Astro.props;
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const id = `menu-${label.toLowerCase().replace(/\s+/g, '-')}`;
+const hasCurrent = items.some((item) => item.href === current);
+---
+
+<div class="dropdown" data-dropdown>
+    <button
+        type="button"
+        class="dropdown-toggle"
+        aria-expanded="false"
+        aria-controls={id}
+        data-has-current={hasCurrent || undefined}>
+        {label}
+        <IconChevronDown class="chevron" />
+    </button>
+
+    <ul {id} hidden>
+        {
+            items.map((item) => (
+                <li>
+                    <a
+                        href={item.href}
+                        aria-current={item.href === current ? 'page' : undefined}>
+                        {item.label}
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</div>
+
+<style>
+    .dropdown {
+        position: relative;
+        font-family: var(--font-family--mono);
+        font-size: var(--text-sm);
+        font-weight: 500;
+    }
+
+    .dropdown-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2px);
+        color: var(--text-muted);
+        letter-spacing: inherit;
+    }
+
+    .dropdown-toggle:hover {
+        color: var(--accent);
+    }
+
+    .dropdown-toggle[data-has-current] {
+        color: var(--text);
+    }
+
+    .chevron {
+        width: 1em;
+        height: 1em;
+    }
+
+    .dropdown-toggle[aria-expanded='true'] .chevron {
+        rotate: x 180deg;
+    }
+
+    ul {
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline-end: 0;
+        margin-block-start: var(--space-xs);
+        min-width: 10rem;
+        padding: var(--space-xs);
+        background: var(--bg-alt);
+        border: var(--space-1px) solid var(--border);
+        border-radius: var(--radius-md);
+        z-index: 10;
+    }
+
+    li a {
+        display: block;
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--radius-sm);
+        color: var(--text-muted);
+    }
+
+    li a:hover {
+        color: var(--accent);
+    }
+
+    li a[aria-current='page'] {
+        color: var(--text);
+    }
+</style>
+
+<script>
+    function setOpen(dropdown: HTMLElement, open: boolean) {
+        dropdown.querySelector('.dropdown-toggle')?.setAttribute('aria-expanded', String(open));
+        dropdown.querySelector('ul')!.hidden = !open;
+    }
+
+    function closeAll(except?: Element | null) {
+        document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((dropdown) => {
+            if (dropdown !== except) setOpen(dropdown, false);
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        const target = e.target as Element;
+        const dropdown = target.closest<HTMLElement>('[data-dropdown]');
+
+        closeAll(dropdown);
+
+        if (dropdown && target.closest('.dropdown-toggle')) {
+            const isOpen =
+                dropdown.querySelector('.dropdown-toggle')?.getAttribute('aria-expanded') ===
+                'true';
+            setOpen(dropdown, !isOpen);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const openButton = document.querySelector<HTMLElement>(
+            '.dropdown-toggle[aria-expanded="true"]',
+        );
+        if (!openButton) return;
+        closeAll();
+        openButton.focus();
+    });
+
+    document.addEventListener('focusin', (e) => {
+        closeAll((e.target as Element).closest('[data-dropdown]'));
+    });
+</script>

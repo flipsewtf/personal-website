@@ -17,7 +17,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 <!-- 
 
-
         ∵*.•´¸.•*´✶´♡
         ° ☆ °˛*˛☆_Π______*˚☆*
         ˚ ˛★˛•˚*/______/ ~⧹。˚˚
@@ -28,8 +27,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     I hope you don't mind the mess, I'm trying my hardest.
 
     ¯\_(ツ)_/¯
-
-
  -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width" />
@@ -66,7 +63,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
             const label = labels[getMode()];
             document.querySelectorAll('.theme-toggle').forEach((btn) => {
                 btn.setAttribute('aria-label', label);
-                btn.title = label;
+                btn.dataset.tooltip = label;
             });
         };
 

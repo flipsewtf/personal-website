@@ -90,6 +90,9 @@ article.post {
         font-size: var(--text-xs);
         font-family: var(--font-family--mono);
     }
+    ul.tags li {
+        line-height: 1;
+    }
 
     ul.tags a {
         border: var(--space-1px) solid var(--border);

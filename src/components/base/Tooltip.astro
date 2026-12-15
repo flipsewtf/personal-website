@@ -1,0 +1,107 @@
+---
+// Tooltip.astro
+---
+
+<style is:global>
+    .custom-tooltip {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        padding: var(--space-xs) var(--space-sm);
+        background: var(--bg-alt);
+        color: var(--text);
+        border: var(--space-1px) solid var(--border);
+        border-radius: var(--radius-md);
+        font-family: var(--font-family--mono);
+        font-size: var(--text-xs);
+        line-height: var(--leading-sub);
+        font-weight: 500;
+        pointer-events: none;
+        visibility: hidden;
+    }
+</style>
+
+<script>
+    const PADDING = 12;
+    const MAX_WIDTH = 280;
+    const H_OFFSET = 8;
+    const V_OFFSET = 6;
+
+    let tooltip: HTMLDivElement | null = null;
+    let activeEl: HTMLElement | null = null;
+
+    function getTooltip() {
+        if (!tooltip) {
+            tooltip = document.createElement('div');
+            tooltip.className = 'custom-tooltip';
+        }
+        if (!tooltip.isConnected) document.body.appendChild(tooltip);
+        return tooltip;
+    }
+
+    function dismiss() {
+        activeEl = null;
+        if (tooltip) tooltip.style.visibility = 'hidden';
+    }
+
+    function position(e: MouseEvent) {
+        if (!activeEl) return;
+
+        const tip = getTooltip();
+        const vw = document.documentElement.clientWidth;
+
+        tip.style.maxWidth = `${Math.min(MAX_WIDTH, vw - 2 * PADDING)}px`;
+        tip.style.left = '0px';
+        tip.style.top = '0px';
+
+        const { width, height } = tip.getBoundingClientRect();
+
+        let left = e.clientX + PADDING + H_OFFSET;
+        let top = e.clientY - height - PADDING - V_OFFSET;
+
+        // not enough room above the cursor, so go below it
+        if (top < PADDING) top = e.clientY + PADDING + V_OFFSET * 3;
+
+        // keep it inside the window
+        left = Math.min(left, vw - width - PADDING);
+        left = Math.max(left, PADDING);
+
+        tip.style.left = `${left}px`;
+        tip.style.top = `${top}px`;
+        tip.style.visibility = 'visible';
+    }
+
+    document.addEventListener('mouseover', (e) => {
+        const el = (e.target as Element).closest<HTMLElement>('[data-tooltip]');
+        if (!el || el === activeEl) return;
+
+        const text = el.getAttribute('data-tooltip');
+        if (!text) return;
+
+        activeEl = el;
+        getTooltip().textContent = text;
+        position(e);
+    });
+
+    document.addEventListener('mousemove', position);
+
+    document.addEventListener('mouseout', (e) => {
+        if (!activeEl || !activeEl.contains(e.target as Node)) return;
+        // still inside the same element (moving over a child)? keep going
+        if (e.relatedTarget && activeEl.contains(e.relatedTarget as Node)) return;
+        dismiss();
+    });
+
+    document.documentElement.addEventListener('mouseleave', dismiss);
+    document.addEventListener('astro:before-swap', dismiss);
+
+    new MutationObserver(() => {
+        if (activeEl && tooltip)
+            tooltip.textContent = activeEl.getAttribute('data-tooltip') ?? '';
+    }).observe(document.documentElement, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-tooltip'],
+    });
+</script>
