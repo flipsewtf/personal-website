@@ -1,31 +1,46 @@
 /* =========================================
    FONT FACES
 ========================================= */
-
 @font-face {
     font-family: 'Inconsolata';
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 200 900;
     font-display: swap;
-    src: url('/assets/fonts/inconsolata.woff2') format('woff2');
+    src: url('/assets/fonts/Inconsolata.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: 'Roboto';
-    src: url('/assets/fonts/Roboto-Variable.woff2') format('woff2');
-    font-weight: 100 900;
-    font-stretch: 75% 100%;
+    font-family: 'Roboto Condensed Variable';
     font-style: normal;
     font-display: swap;
+    font-weight: 100 900;
+    src: url('/assets/fonts/roboto-condensed.woff2') format('woff2');
+    unicode-range:
+        U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301,
+        U+303, U+309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E,
+        U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 
 @font-face {
-    font-family: 'Roboto';
-    src: url('/assets/fonts/Roboto-Italic-Variable.woff2') format('woff2');
+    font-family: InterVariable;
+    font-style: normal;
     font-weight: 100 900;
-    font-stretch: 75% 100%;
-    font-style: italic;
     font-display: swap;
+    src: url('/assets/fonts/InterVariable.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: InterVariable;
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/assets/fonts/InterVariable-Italic.woff2') format('woff2');
+}
+
+@font-feature-values InterVariable {
+    @character-variant {
+        single-story-a: 11;
+    }
 }
 
 /* =========================================
@@ -34,9 +49,9 @@
 
 :root {
     /* ----- FONTS */
-    --font-family--body: 'Roboto', system-ui, sans-serif;
-    --font-family--mono: 'Inconsolata', ui-monospace, monospace;
-    --font-family--h1: 'Thinker', var(--font-family--body);
+    --font-family--heading: 'Roboto Condensed Variable', system-ui, sans-serif;
+    --font-family--body: 'InterVariable', system-ui, sans-serif;
+    --font-family--mono: 'Inconsolata', Monospace;
     /* ----- SVG ICONS */
     --svg-size: 1.5rem;
     /* ----- SPACING */
@@ -63,23 +78,26 @@
     --text-base: 1rem;
     --text-lg: 1.125rem;
     --text-xl: 1.25rem;
-    --text-xxl: 1.5rem;
-    --text-h1: clamp(2.25rem, 6vw, 2.75rem);
+    --text-h1: clamp(2rem, 6vw, 2.5rem);
     /* ----- LINE-HEIGHT */
-    --leading-p: 1.75;
+    --leading-p: 1.65;
     --leading-sub: 1.4;
     --leading-heading: 1.12;
-    --flow-space: 1.5em;
+    --flow-space: 1.5rem;
+    /* ----- letter-spacing */
+    --letter-spacing-sm: 0.0125rem;
+    --letter-spacing-md: 0.025rem;
+    --letter-spacing-lg: 0.046875rem;
     /* ----- LINKS */
     --transition-smooth: 0.12s cubic-bezier(0.25, 0.8, 0.3, 1);
     --transition-ease: 0.25s cubic-bezier(0, 0, 0, 0.63);
     /* ----- LAYOUT */
     --layout-max: 64rem;
-    --layout-gap: 2.5rem;
+    --layout-sidebar-gap: 3rem;
     --page-pad-y: clamp(3rem, 8vw, 6rem);
     --page-pad-x: clamp(1.25rem, 5vw, 3rem);
     --offset-margin-img: calc(-1 * var(--page-pad-x));
-    --hue: 4;
+    --hue: 256;
 }
 
 @media (width >= 48rem) {
@@ -97,18 +115,20 @@
 
 html[data-theme='light'] {
     --text: oklch(23% 0 0);
-    --text-muted: oklch(55% 0.03 var(--hue));
+    --text-muted: oklch(55% 0 0);
     --bg: oklch(98% 0 0);
     --bg-translucent: oklch(98% 0 0 / 92%);
     --bg-lines: oklch(90% 0 0);
     --bg-alt: oklch(95% 0 0);
     --border: oklch(86% 0 0);
-    --accent: oklch(68% 0.16 var(--hue));
+    --accent: oklch(83% 0.047 var(--hue));
+    --accent-muted: oklch(55% 0.03 var(--hue));
+    --accent-sat: oklch(73% 0.07 var(--hue));
 }
 
 html[data-theme='dark'] {
     --text: oklch(92% 0 0);
-    --text-muted: oklch(63% 0.018 var(--hue));
+    --text-muted: oklch(63% 0 0);
     --bg: oklch(21% 0 0);
     --bg-translucent: oklch(21% 0 0/90%);
     --bg-lines: oklch(30% 0 0);
@@ -186,17 +206,17 @@ html {
 
 body {
     font-family: var(--font-family--body);
-    font-weight: 360;
-    font-size: var(--text-base);
-    color: var(--text);
+    font-variant-alternates: character-variant(single-story-a);
     text-rendering: optimizeLegibility;
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-wrap: break-word;
-    letter-spacing: 0.0125rem;
+    font-weight: 350;
+    font-size: var(--text-base);
+    color: var(--text);
     line-height: 1;
     min-height: 100vh;
+    overflow-wrap: break-word;
 }
 
 .sr-only {
@@ -211,8 +231,10 @@ body {
     border: 0;
 }
 
-code {
+code,
+.mono {
     font-family: var(--font-family--mono);
+    letter-spacing: var(--letter-spacing-sm);
 }
 
 svg {
@@ -261,27 +283,27 @@ a:hover {
 
 b,
 strong {
-    font-weight: 700;
+    font-weight: 660;
 }
 
 h1,
 h2,
 h3,
 h4 {
-    font-stretch: 75%;
+    font-family: var(--font-family--heading);
     line-height: var(--leading-heading);
     text-wrap: balance;
-    font-weight: 550;
-    letter-spacing: 0;
+    font-weight: 590;
 }
 
 h1 {
     font-size: var(--text-h1);
-    margin-block-end: var(--space-xl);
+    margin-block-end: var(--flow-space);
+    font-weight: 500;
 }
 
 h2 {
-    font-size: var(--text-xxl);
+    font-size: var(--text-xl);
 }
 
 h3 {
@@ -326,7 +348,7 @@ hr {
     background-color: transparent;
     background-image: repeating-linear-gradient(
         to left,
-        var(--border) 0 3px,
+        var(--bg-lines) 0 3px,
         transparent 3px 5px
     );
     width: 100%;
@@ -352,36 +374,35 @@ hr {
 main {
     flex: 1;
     display: grid;
-    grid-template-rows: auto auto 1fr;
+
     gap: var(--space-4xl);
-    grid-template-areas:
-        'header'
-        'section'
-        'sb';
-}
-
-header.top {
-    grid-area: header;
-}
-
-aside.sidebar {
-    grid-area: sb;
-    width: 100%;
 }
 
 section.main-content {
-    grid-area: section;
     margin-inline: auto;
     width: 100%;
 }
 
 @media (width >= 53rem) {
     main {
-        gap: clamp(3.5rem, 8vw, 6rem);
+        gap: clamp(4rem, 5.41vw + 1.14rem, 6rem) clamp(1.5rem, 9.46vw - 3.51rem, 5rem);
         grid-template-rows: auto 1fr;
-        grid-template-columns: minmax(16rem, 1fr) minmax(0, var(--layout-content));
+        grid-template-columns: minmax(15rem, 1fr) minmax(0, var(--layout-content));
         grid-template-areas:
             'sb header'
             'sb section';
+    }
+
+    header.top {
+        grid-area: header;
+    }
+
+    aside.sidebar {
+        grid-area: sb;
+        width: 100%;
+    }
+
+    section.main-content {
+        grid-area: section;
     }
 }
