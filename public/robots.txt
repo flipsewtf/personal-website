@@ -41,6 +41,7 @@ User-agent: Timpibot
 User-agent: VelenPublicWebCrawler
 User-agent: Webzio-Extended
 User-agent: YouBot
+User-agent: BingBot
 Disallow: /
 
 Sitemap: https://flipse.town/sitemap-index.xml
