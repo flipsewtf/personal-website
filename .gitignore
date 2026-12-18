@@ -8,6 +8,7 @@ src/content/weblog/wip/
 # Build output / generated
 # ======================
 dist/
+.cloudflare/output/v1
 .astro/
 *.tsbuildinfo    
 
@@ -58,3 +59,21 @@ ehthumbs.db       # Windows
 *.swp
 
 worker-configuration.d.ts
+
+# JetBrains IDEs
+.idea/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# ======================
+# Cloudflare
+# ======================
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/
