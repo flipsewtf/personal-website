@@ -1,7 +1,7 @@
 ---
-//About.astro
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ExternalLink from '@/components/base/ExternalLink.astro';
+import armageddon from '@/assets/images/about/be-quiet-armageddon.gif';
 
 const pageTitle = 'About';
 const pageDescription = `Bio of Flipse`;
@@ -15,8 +15,7 @@ const pageDescription = `Bio of Flipse`;
             A 38-year-old nerd of music and [insert current obsession]. Disability retired, but occasionally
             doing NASA's{' '}
             <ExternalLink href="https://science.nasa.gov/citizen-science/" label="homework" /> and
-            picking fights with quantum physics just for kicks. I will recite the entire script of
-            the 1998 hit movie <em>Armageddon</em> if I like you. The 'tism is strong with this one.
+            picking fights with quantum physics just for kicks.
         </p>
 
         <p>
@@ -25,6 +24,20 @@ const pageDescription = `Bio of Flipse`;
                 >petrichor</dfn
             >, and desk setups.
         </p>
+
+        <p>
+            I will recite the entire script of my favourite film, the 1998 hit <em>Armageddon</em
+            >, if I like you. The 'tism is strong with this one. "but it's a bad movie!" I said <em
+                >favourite</em
+            > — not <em>best</em>.
+        </p>
+        <img
+            class="shut-up"
+            src={armageddon.src}
+            width={armageddon.width}
+            height={armageddon.height}
+            alt="GIF of Bruce Wilis in Armageddon signing to shut up."
+        />
 
         <h2>Chronically online since 1999</h2>
         <p>
@@ -41,18 +54,8 @@ const pageDescription = `Bio of Flipse`;
                 label="Tumblr themes"
             />, somewhat left that behind. I build a JSON base and am updating and maintaining my
             already released codes but no longer produce new themes. Back to carving my own
-            corner on the big web, I guess.
+            corner on the big web.
         </p>
-
-        <div class="buttons">
-            <div class="sr-only">88x31px badges</div>
-            <img src="/assets/images/button01.png" alt="Made by a human!" />
-            <img src="/assets/images/button02.png" alt="This Machine KILLS FASCISTS" />
-            <img
-                src="/assets/images/button03.jpeg"
-                alt="I break for Elves! (Legolas pictured)"
-            />
-        </div>
     </article>
 </BaseLayout>
 
@@ -61,9 +64,7 @@ const pageDescription = `Bio of Flipse`;
         font-style: normal;
         cursor: help;
     }
-    .buttons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-sm);
+    img.shut-up {
+        max-width: 16rem;
     }
 </style>
