@@ -56,3 +56,5 @@ ehthumbs.db       # Windows
 *~
 *.bak
 *.swp
+
+worker-configuration.d.ts
