@@ -5,5 +5,12 @@
         "directory": "./dist",
         "not_found_handling": "404-page"
     },
+    "d1_databases": [
+        {
+            "binding": "guestbook",
+            "database_name": "guestbook",
+            "database_id": "178162af-bde8-4dfb-9051-abe97346d437"
+        }
+    ],
     "previews": {}
 }
