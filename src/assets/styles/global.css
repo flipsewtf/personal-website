@@ -49,9 +49,9 @@
 
 :root {
     /* ----- FONTS */
-    --font-family--heading: 'Roboto Condensed Variable', system-ui, sans-serif;
-    --font-family--body: 'InterVariable', system-ui, sans-serif;
-    --font-family--mono: 'Inconsolata', Monospace;
+    --font--heading: 'Roboto Condensed Variable', system-ui, sans-serif;
+    --font--body: 'InterVariable', system-ui, sans-serif;
+    --font--mono: 'Inconsolata', Monospace;
     /* ----- SVG ICONS */
     --svg-size: 1.5rem;
     /* ----- SPACING */
@@ -97,10 +97,10 @@
     --page-pad-y: clamp(3rem, 8vw, 6rem);
     --page-pad-x: clamp(1.25rem, 5vw, 3rem);
     --offset-margin-img: calc(-1 * var(--page-pad-x));
-    --hue: 256;
+    --hue: 330;
 }
 
-@media (width >= 48rem) {
+@media (width >= 53rem) {
     :root {
         --layout-content: 36.25rem;
         --radius-img: var(--radius-md);
@@ -115,26 +115,28 @@
 
 html[data-theme='light'] {
     --text: oklch(23% 0 0);
-    --text-muted: oklch(55% 0 0);
+    --text-muted: oklch(65% 0.012 var(--hue));
     --bg: oklch(98% 0 0);
     --bg-translucent: oklch(98% 0 0 / 92%);
     --bg-lines: oklch(90% 0 0);
     --bg-alt: oklch(95% 0 0);
     --border: oklch(86% 0 0);
-    --accent: oklch(83% 0.047 var(--hue));
-    --accent-muted: oklch(55% 0.03 var(--hue));
-    --accent-sat: oklch(73% 0.07 var(--hue));
+    --accent: oklch(70% 0.09 var(--hue));
+    --accent-bright: oklch(85% 0.05 var(--hue));
+    --accent-muted: oklch(67% 0.07 var(--hue));
 }
 
 html[data-theme='dark'] {
     --text: oklch(92% 0 0);
-    --text-muted: oklch(63% 0 0);
+    --text-muted: oklch(63% 0.012 var(--hue));
     --bg: oklch(21% 0 0);
     --bg-translucent: oklch(21% 0 0/90%);
     --bg-lines: oklch(30% 0 0);
     --bg-alt: oklch(25% 0 0);
     --border: oklch(41% 0 0);
-    --accent: oklch(75% 0.17 var(--hue));
+    --accent: oklch(65% 0.1 var(--hue));
+    --accent-bright: oklch(75% 0.1 var(--hue));
+    --accent-muted: oklch(63% 0.05 var(--hue));
 }
 
 /* =========================================
@@ -205,7 +207,7 @@ html {
 }
 
 body {
-    font-family: var(--font-family--body);
+    font-family: var(--font--body);
     font-variant-alternates: character-variant(single-story-a);
     text-rendering: optimizeLegibility;
     font-optical-sizing: auto;
@@ -233,7 +235,7 @@ body {
 
 code,
 .mono {
-    font-family: var(--font-family--mono);
+    font-family: var(--font--mono);
     letter-spacing: var(--letter-spacing-sm);
 }
 
@@ -267,6 +269,7 @@ a {
     color: var(--text);
     text-decoration: none;
     transition:
+        text-decoration-thickness var(--transition-smooth),
         color var(--transition-smooth),
         background-color var(--transition-smooth),
         text-decoration-color var(--transition-smooth),
@@ -290,7 +293,7 @@ h1,
 h2,
 h3,
 h4 {
-    font-family: var(--font-family--heading);
+    font-family: var(--font--heading);
     line-height: var(--leading-heading);
     text-wrap: balance;
     font-weight: 590;
@@ -324,20 +327,22 @@ article li {
 }
 
 a.prose-link {
-    color: var(--accent);
-    font-weight: 440;
+    color: var(--accent-muted);
+    font-weight: 460;
     overflow-wrap: anywhere;
     text-decoration: underline;
-    text-decoration-skip-ink: auto;
-    text-decoration-style: solid;
+    text-decoration-skip-ink: all;
+    text-decoration-style: dotted;
     text-decoration-thickness: var(--space-1px);
     text-underline-offset: 0.125em;
+    text-decoration-color: var(--accent-muted);
 }
 
 a.prose-link:hover {
-    color: var(--text-muted);
-    text-decoration-color: var(--border);
-    text-decoration-style: dotted;
+    color: var(--accent);
+    text-decoration-style: solid;
+    text-decoration-color: var(--accent-bright);
+    text-decoration-thickness: var(--space-2px);
 }
 
 hr {
@@ -356,6 +361,40 @@ hr {
     background-position: top;
     background-repeat: no-repeat;
     background-size: auto 1px;
+}
+
+/* -------------------- LISTS */
+
+ol.list,
+ul.list {
+    padding-left: var(--space-xl);
+
+    li {
+        padding-left: var(--space-sm);
+
+        &:hover::marker {
+            color: var(--text);
+        }
+
+        li {
+            padding-left: var(--space-xs);
+        }
+    }
+}
+
+ul.list li::marker {
+    color: var(--text-muted);
+    content: '— ';
+    transition: color var(--transition-smooth);
+}
+
+ol.list {
+    list-style: decimal;
+
+    li::marker {
+        color: var(--accent-alt);
+        font-weight: 500;
+    }
 }
 
 /* =========================================

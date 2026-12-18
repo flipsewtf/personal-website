@@ -24,9 +24,10 @@ const pageTitle = `Colophon`;
         <h2>Policy</h2>
         <p>
             No personal data, no cookies. The only thing stored in your browser is your theme
-            choice (light, dark or system), kept in local storage so the site remembers it. It
-            never leaves your device. The only analytics are Cloudflare's basic traffic metrics,
-            and honestly I couldn't care less about those.
+            choice (light, dark or system), kept in local storage so the site remembers it.
+            Session storage is used throughout the site as well. It never leaves your device. The
+            only analytics are Cloudflare's basic traffic metrics, and honestly I couldn't care
+            less about those.
         </p>
 
         <h2>Credits</h2>
@@ -36,7 +37,7 @@ const pageTitle = `Colophon`;
             ASAP.
         </p>
 
-        <ul>
+        <ul class="list">
             <li>
                 <ExternalLink
                     href="https://piccalil.li/blog/my-favourite-3-lines-of-css/"
@@ -55,27 +56,6 @@ const pageTitle = `Colophon`;
 </BaseLayout>
 
 <style>
-    ul {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-md);
-        padding-left: var(--space-xl);
-    }
-    li {
-        padding-left: var(--space-sm);
-        line-height: var(--leading-sub);
-    }
-
-    li::marker {
-        color: var(--text-muted);
-        content: '— ';
-        transition: color var(--transition-smooth);
-    }
-
-    li:hover::marker {
-        color: var(--text);
-    }
-
     em.credit-desc::before {
         content: '—';
         display: inline;

@@ -1,32 +1,37 @@
 ---
-//index.astro
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Connect from '@/components/other/Connect.astro';
-
+import Buttons from '@/components/other/Buttons.astro';
+import Status from '@/components/other/Status.astro';
 const pageTitle = ``;
 ---
 
 <BaseLayout hasOwnTitle={true} pageTitle={pageTitle} mainClass="homepage">
-    <article class="prose flow">
-        <h1>Welll, hi!</h1>
+    <article class="flow">
+        <h1>Hi, welcome in!</h1>
         <p>
-            I'm Flipse, and this is my little corner of the internet. I don't know what this will
-            be yet, but I'm a little excited.
+            I'm Flipse, and this is my little corner of the internet. I've been chronically
+            online since 1999. This is a new space and I'm in the process of setting up a
+            guestbook and carving out the pages.
         </p>
+
+        <p>Please don't mind the mess ¯\_(ツ)_/¯</p>
+        <Buttons />
     </article>
 
-    <Connect />
+    <hr />
+
+    <Status />
 </BaseLayout>
 <style>
     h1 {
+        font-family: inherit;
         font-size: inherit;
-        font-stretch: 100%;
-        margin-block-end: inherit;
-        display: inline;
         line-height: inherit;
         text-wrap: balance;
-        font-weight: inherit;
+        font-weight: 600;
+        margin-block-end: inherit;
         margin-inline-end: var(--space-xs);
+        display: inline;
     }
     h1 + p {
         display: inline;
