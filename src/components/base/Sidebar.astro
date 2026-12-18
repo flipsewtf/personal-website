@@ -1,12 +1,26 @@
 ---
-//Sidebar.astro
-
-import TopAlbum from '@/components/other/TopAlbum.astro';
-
-const current = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (path: string) => current === path;
+import TopAlbum from '@/components/sidebar/TopAlbum.astro';
+import Socials from '@/components/sidebar/Socials.astro';
 ---
 
-<a href="/now" aria-current={isActive('/now') ? 'page' : undefined}>Now</a>
+<div class="sidebar-wrapper flow">
+    <TopAlbum />
+    <Socials />
+</div>
 
-<TopAlbum />
+<style>
+    .sidebar-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+
+    :global(.sidebar-wrapper h2) {
+        font-size: var(--text-lg);
+        margin-block-end: var(--space-md);
+    }
+
+    :global(.sidebar-wrapper p) {
+        font-size: var(--text-sm);
+    }
+</style>
