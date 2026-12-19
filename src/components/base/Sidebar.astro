@@ -1,9 +1,11 @@
 ---
+import Status from '@/components/sidebar/Status.astro';
 import TopAlbum from '@/components/sidebar/TopAlbum.astro';
 import Socials from '@/components/sidebar/Socials.astro';
 ---
 
-<div class="sidebar-wrapper flow">
+<div class="sidebar-wrapper">
+    <Status />
     <TopAlbum />
     <Socials />
 </div>
@@ -18,6 +20,9 @@ import Socials from '@/components/sidebar/Socials.astro';
     :global(.sidebar-wrapper h2) {
         font-size: var(--text-lg);
         margin-block-end: var(--space-md);
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
     }
 
     :global(.sidebar-wrapper p) {

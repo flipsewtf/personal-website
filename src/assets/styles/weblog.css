@@ -31,7 +31,7 @@ article.post {
 
     figure.feature,
     figure.image-wrapper {
-        margin-inline: var(--offset-margin-img);
+        margin-inline: var(--offset-page-margin);
     }
     figure.feature {
         margin-block-start: var(--space-xl);

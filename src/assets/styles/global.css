@@ -96,7 +96,7 @@
     --layout-sidebar-gap: 3rem;
     --page-pad-y: clamp(3rem, 8vw, 6rem);
     --page-pad-x: clamp(1.25rem, 5vw, 3rem);
-    --offset-margin-img: calc(-1 * var(--page-pad-x));
+    --offset-page-margin: calc(-1 * var(--page-pad-x));
     --hue: 330;
 }
 
@@ -104,7 +104,7 @@
     :root {
         --layout-content: 36.25rem;
         --radius-img: var(--radius-md);
-        --offset-margin-img: 0;
+        --offset-page-margin: 0;
         --img-border-radius: var(--radius-sm);
     }
 }
@@ -269,7 +269,6 @@ a {
     color: var(--text);
     text-decoration: none;
     transition:
-        text-decoration-thickness var(--transition-smooth),
         color var(--transition-smooth),
         background-color var(--transition-smooth),
         text-decoration-color var(--transition-smooth),
@@ -347,6 +346,7 @@ a.prose-link:hover {
 
 hr {
     width: 100%;
+    height: var(--space-1px);
     color: transparent;
     border: none;
     margin-block: var(--space-2xl);
@@ -356,8 +356,6 @@ hr {
         var(--bg-lines) 0 3px,
         transparent 3px 5px
     );
-    width: 100%;
-    height: var(--space-1px);
     background-position: top;
     background-repeat: no-repeat;
     background-size: auto 1px;
@@ -412,11 +410,14 @@ ol.list {
 
 main {
     flex: 1;
-    display: grid;
-
-    gap: var(--space-4xl);
 }
-
+aside.sidebar {
+    margin-inline: var(--offset-page-margin);
+    padding-inline: var(--page-pad-x);
+    border-block-start: var(--space-1px) solid var(--bg-lines);
+    padding-block-start: var(--page-pad-y);
+    margin-block-start: var(--page-pad-y);
+}
 section.main-content {
     margin-inline: auto;
     width: 100%;
@@ -424,6 +425,7 @@ section.main-content {
 
 @media (width >= 53rem) {
     main {
+        display: grid;
         gap: clamp(4rem, 5.41vw + 1.14rem, 6rem) clamp(1.5rem, 9.46vw - 3.51rem, 5rem);
         grid-template-rows: auto 1fr;
         grid-template-columns: minmax(15rem, 1fr) minmax(0, var(--layout-content));
@@ -439,6 +441,11 @@ section.main-content {
     aside.sidebar {
         grid-area: sb;
         width: 100%;
+        margin-inline: 0;
+        padding-inline: 0;
+        border-block-start: 0;
+        padding-block-start: 0;
+        margin-block-start: 0;
     }
 
     section.main-content {
