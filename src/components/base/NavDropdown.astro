@@ -73,14 +73,13 @@ const hasCurrent = items.some((item) => item.href === current);
     }
     ul {
         position: absolute;
-        inset: auto var(--page-pad-x);
+        inset: auto 0;
         margin-block-start: var(--space-sm);
         min-width: 10rem;
-        padding: var(--space-xs);
+        padding: var(--space-md) var(--page-pad-x);
         background: var(--bg-alt);
-        border: var(--space-1px) solid var(--border);
+        border-block: var(--space-1px) solid var(--border);
         z-index: 10;
-        border-radius: var(--radius-sm);
     }
 
     li a {
@@ -104,6 +103,13 @@ const hasCurrent = items.some((item) => item.href === current);
         }
         ul {
             inset: 100% 0 auto auto;
+            position: absolute;
+            margin-block-start: var(--space-sm);
+            min-width: 10rem;
+            padding: var(--space-sm);
+            background: var(--bg-alt);
+            border: var(--space-1px) solid var(--border);
+            border-radius: var(--radius-sm);
         }
     }
 </style>
