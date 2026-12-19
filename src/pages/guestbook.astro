@@ -1,10 +1,46 @@
 ---
+// guestbook.astro
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { env } from 'cloudflare:workers';
 
 export const prerender = false;
 
 const pageTitle = `Guestbook`;
+
+let error = '';
+let name = '';
+let website = '';
+let message = '';
+
+if (Astro.request.method === 'POST') {
+    const form = await Astro.request.formData();
+
+    // hidden trap field: people never see it, fucking bots often fill it in (●'◡'●)
+    if (form.get('company')) {
+        return Astro.redirect('/guestbook?sent=1');
+    }
+
+    name = String(form.get('name') ?? '').trim();
+    website = String(form.get('website') ?? '').trim();
+    message = String(form.get('message') ?? '').trim();
+
+    if (!name || !message) {
+        error = 'Please fill in your name and a message.';
+    } else if (name.length > 60 || website.length > 200 || message.length > 1000) {
+        error =
+            'Something is too long. Max is 60 letters for the name, 200 for the link and 1000 for the message.';
+    } else if (website && !/^https?:\/\//i.test(website)) {
+        error = 'The link has to start with http:// or https://';
+    } else {
+        await env.guestbook
+            .prepare('INSERT INTO entries (name, website, message) VALUES (?, ?, ?)')
+            .bind(name, website || null, message)
+            .run();
+        return Astro.redirect('/guestbook?sent=1');
+    }
+}
+
+const sent = Astro.url.searchParams.get('sent') === '1';
 
 const { results } = await env.guestbook
     .prepare(
@@ -15,8 +51,59 @@ const entries = results ?? [];
 ---
 
 <BaseLayout hasOwnTitle={false} pageTitle={pageTitle}>
-    <article class="flow page">
-        <p>This is my guestbook!</p>
+    <article class="flow">
+        <p>
+            This is my guestbook! I approve all entries myself — in this town we don't like bots
+            (( ˘︹˘ )
+        </p>
+
+        <form method="POST" class="guestbook-form flow">
+            <h2>Leave a message</h2>
+
+            {
+                sent && (
+                    <p class="notice" role="status">
+                        Thanks! Your message will show up once I've approved it.
+                    </p>
+                )
+            }
+            {
+                error && (
+                    <p class="notice" role="alert">
+                        {error}
+                    </p>
+                )
+            }
+
+            <p>
+                <label for="gb-name">Name</label>
+                <input id="gb-name" name="name" required maxlength="60" value={name} />
+            </p>
+            <p>
+                <label for="gb-website">Website (optional)</label>
+                <input
+                    id="gb-website"
+                    name="website"
+                    type="url"
+                    maxlength="200"
+                    placeholder="https://"
+                    value={website}
+                />
+            </p>
+            <p>
+                <label for="gb-message">Message</label>
+                <textarea id="gb-message" name="message" required maxlength="1000" rows="5"
+                    >{message}</textarea
+                >
+            </p>
+            <p class="trap" aria-hidden="true">
+                <label for="gb-company">Leave this empty</label>
+                <input id="gb-company" name="company" tabindex="-1" autocomplete="off" />
+            </p>
+            <button type="submit">Send message</button>
+        </form>
+
+        <hr />
 
         {
             entries.length === 0 ? (
@@ -50,6 +137,36 @@ const entries = results ?? [];
 </BaseLayout>
 
 <style>
+    .guestbook-form label {
+        display: block;
+        margin-block-end: var(--space-4px);
+        font-weight: 500;
+    }
+    input,
+    textarea {
+        font: inherit;
+        color: inherit;
+        width: 100%;
+        padding: var(--space-xs) var(--space-sm);
+        background: var(--bg-alt);
+        border: var(--space-1px) solid var(--border);
+        border-radius: var(--radius-md);
+    }
+    button[type='submit'] {
+        padding: var(--space-xs) var(--space-md);
+        background: var(--bg-alt);
+        border: var(--space-1px) solid var(--border);
+        border-radius: var(--radius-md);
+    }
+    .notice {
+        padding: var(--space-sm);
+        border: var(--space-1px) solid var(--border);
+        border-radius: var(--radius-md);
+    }
+    .trap {
+        position: absolute;
+        left: -9999px;
+    }
     .entries {
         display: grid;
         gap: var(--space-lg);
