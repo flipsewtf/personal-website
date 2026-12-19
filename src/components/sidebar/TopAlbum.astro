@@ -6,8 +6,8 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<div class="top-wrapper flow">
-    <h2><span class="month"></span>'s top record</h2>
+<div class="top-wrapper">
+    <h2><span><span class="month"></span>'s top record</span></h2>
 
     <div class:list={['top-album', className]}>
         <a
