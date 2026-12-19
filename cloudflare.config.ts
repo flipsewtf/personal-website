@@ -6,9 +6,6 @@ export default defineConfig((ctx) => {
             worker: {
                 name: 'personal-website',
                 compatibilityDate: '2026-10-31',
-                assets: {
-                    notFoundHandling: '404-page',
-                },
                 env: {
                     guestbook: bindings.d1({
                         name: 'guestbook',
@@ -22,9 +19,6 @@ export default defineConfig((ctx) => {
         worker: {
             name: 'personal-website',
             compatibilityDate: '2026-10-31',
-            assets: {
-                notFoundHandling: '404-page',
-            },
             env: {
                 guestbook: bindings.d1({
                     name: 'guestbook',
