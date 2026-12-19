@@ -42,16 +42,13 @@ const hasCurrent = items.some((item) => item.href === current);
 
 <style>
     .dropdown {
-        font-family: var(--font--mono);
-        font-size: var(--text-sm);
-        font-weight: 500;
     }
 
     .dropdown-toggle {
         display: inline-flex;
         align-items: center;
         gap: var(--space-2px);
-        color: var(--text-muted);
+        color: inherit;
         letter-spacing: inherit;
     }
 
@@ -60,12 +57,13 @@ const hasCurrent = items.some((item) => item.href === current);
     }
 
     .dropdown-toggle[data-has-current] {
-        color: var(--text);
+        color: var(--text-muted);
     }
 
     .chevron {
         width: 1em;
         height: 1em;
+        stroke-width: 2.5;
     }
 
     .dropdown-toggle[aria-expanded='true'] .chevron {
@@ -86,15 +84,10 @@ const hasCurrent = items.some((item) => item.href === current);
         display: block;
         padding: var(--space-xs);
         border-radius: var(--radius-sm);
-        color: var(--text-muted);
-    }
-
-    li a:hover {
-        color: var(--accent);
     }
 
     li a[aria-current='page'] {
-        color: var(--text);
+        color: var(--text-muted);
     }
 
     @media (width >= 37rem) {
