@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { env } from 'cloudflare:workers';
+
+export const prerender = false;
+
+const pageTitle = `Guestbook`;
+
+const { results } = await env.guestbook
+    .prepare(
+        'SELECT id, name, website, message, created_at FROM entries WHERE approved = 1 ORDER BY id DESC',
+    )
+    .all();
+const entries = results ?? [];
+---
+
+<BaseLayout hasOwnTitle={false} pageTitle={pageTitle}>
+    <article class="flow page">
+        <p>Messages from visitors.</p>
+
+        {
+            entries.length === 0 ? (
+                <p>No messages yet.</p>
+            ) : (
+                <ul class="entries">
+                    {entries.map((entry) => (
+                        <li class="entry">
+                            <p class="meta">
+                                {entry.website && String(entry.website).startsWith('http') ? (
+                                    <a
+                                        href={String(entry.website)}
+                                        target="_blank"
+                                        rel="nofollow ugc noopener noreferrer">
+                                        {entry.name}
+                                    </a>
+                                ) : (
+                                    <strong>{entry.name}</strong>
+                                )}
+                                <span class="date mono">
+                                    {String(entry.created_at).slice(0, 10)}
+                                </span>
+                            </p>
+                            <p class="message">{entry.message}</p>
+                        </li>
+                    ))}
+                </ul>
+            )
+        }
+    </article>
+</BaseLayout>
+
+<style>
+    .entries {
+        display: grid;
+        gap: var(--space-lg);
+    }
+    .entry {
+        padding-block-end: var(--space-lg);
+        border-block-end: var(--space-1px) solid var(--border);
+    }
+    .meta {
+        display: flex;
+        gap: var(--space-sm);
+        align-items: baseline;
+    }
+    .date {
+        color: var(--text-muted);
+        font-size: var(--text-xs);
+    }
+    .message {
+        margin-block-start: var(--space-xs);
+        white-space: pre-line;
+    }
+</style>
