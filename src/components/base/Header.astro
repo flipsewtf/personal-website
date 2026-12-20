@@ -12,16 +12,17 @@ const isActive = (path: string) => current === path;
         class="home"
         aria-label="Go to homepage"
         href="/"
-        aria-current={isActive('/') ? 'page' : undefined}>flipse.town</a
-    >
+        aria-current={isActive('/') ? 'page' : undefined}>
+        flipse.town
+    </a>
     <p class="desc mono">It's a post-people-pleaser path, and it's rocky.</p>
 
     <nav class="main mono" aria-label="Main links">
         <ul>
             <li>
-                <a href="/weblog" aria-current={isActive('/weblog') ? 'page' : undefined}
-                    >Weblog</a
-                >
+                <a href="/weblog" aria-current={isActive('/weblog') ? 'page' : undefined}>
+                    Weblog
+                </a>
             </li>
 
             <li>

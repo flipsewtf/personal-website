@@ -6,36 +6,36 @@ import mdx from '@astrojs/mdx';
 import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
-  site: 'https://flipse.town',
-  integrations: [sitemap(), mdx()],
+    site: 'https://flipse.town',
+    integrations: [sitemap(), mdx()],
 
-  devToolbar: {
-      enabled: true,
-  },
+    devToolbar: {
+        enabled: true,
+    },
 
-  server: {
-      host: true,
-  },
+    server: {
+        host: true,
+    },
 
-  markdown: {
-      shikiConfig: {
-          theme: 'gruvbox-dark-hard',
-      },
-  },
+    markdown: {
+        shikiConfig: {
+            theme: 'gruvbox-dark-hard',
+        },
+    },
 
-  vite: {
-      resolve: {
-          alias: {
-              '@': '/src',
-          },
-      },
-      server: {
-          watch: {
-              usePolling: true,
-              interval: 100,
-          },
-      },
-  },
+    vite: {
+        resolve: {
+            alias: {
+                '@': '/src',
+            },
+        },
+        server: {
+            watch: {
+                usePolling: true,
+                interval: 100,
+            },
+        },
+    },
 
-  adapter: cloudflare(),
+    adapter: cloudflare(),
 });

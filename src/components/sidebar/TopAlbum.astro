@@ -7,7 +7,11 @@ const { class: className } = Astro.props;
 ---
 
 <div class="top-wrapper">
-    <h2><span><span class="month"></span>'s top record</span></h2>
+    <h2>
+        <span>
+            <span class="month"></span>'s top record
+        </span>
+    </h2>
 
     <div class:list={['top-album', className]}>
         <a

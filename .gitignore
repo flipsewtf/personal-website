@@ -3,10 +3,12 @@
 # ======================
 .wrangler/
 src/content/weblog/wip/
+src/pages/guestbook-demo.astro
 
 # ======================
 # Build output / generated
 # ======================
+
 dist/
 .cloudflare/output/v1
 .astro/

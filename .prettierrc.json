@@ -14,5 +14,6 @@
     "semi": true,
     "bracketSpacing": true,
     "printWidth": 97,
-    "bracketSameLine": true
+    "bracketSameLine": true,
+    "endOfLine": "auto"
 }

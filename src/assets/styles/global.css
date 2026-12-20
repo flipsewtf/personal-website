@@ -1,6 +1,8 @@
 /* =========================================
    FONT FACES
 ========================================= */
+
+/* TBA: vinyl rem to px. guestbook messages. svg next to names with websites */
 @font-face {
     font-family: 'Inconsolata';
     font-style: normal;
@@ -326,7 +328,7 @@ article li {
 }
 
 a.prose-link {
-    color: var(--accent-muted);
+    color: var(--accent);
     font-weight: 460;
     overflow-wrap: anywhere;
     text-decoration: underline;
@@ -334,14 +336,12 @@ a.prose-link {
     text-decoration-style: dotted;
     text-decoration-thickness: var(--space-1px);
     text-underline-offset: 0.125em;
-    text-decoration-color: var(--accent-muted);
+    text-decoration-color: var(--accent-bright);
 }
 
 a.prose-link:hover {
-    color: var(--accent);
-    text-decoration-style: solid;
-    text-decoration-color: var(--accent-bright);
-    text-decoration-thickness: var(--space-2px);
+    color: var(--text-muted);
+    text-decoration-color: var(--border);
 }
 
 hr {

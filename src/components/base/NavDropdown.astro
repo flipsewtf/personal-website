@@ -26,17 +26,13 @@ const hasCurrent = items.some((item) => item.href === current);
     </button>
 
     <ul {id} hidden>
-        {
-            items.map((item) => (
-                <li>
-                    <a
-                        href={item.href}
-                        aria-current={item.href === current ? 'page' : undefined}>
-                        {item.label}
-                    </a>
-                </li>
-            ))
-        }
+        {items.map((item) => (
+            <li>
+                <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+                    {item.label}
+                </a>
+            </li>
+        ))}
     </ul>
 </div>
 

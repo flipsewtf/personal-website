@@ -49,61 +49,51 @@ function timeAgo(date: Date) {
                     month: 'long',
                     year: 'numeric',
                 })}`}>
-                {
-                    frontmatter.pubDate.toLocaleDateString('en-GB', {
+                {frontmatter.pubDate.toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                })}
+            </time>
+
+            {frontmatter.lastUpdated && (
+                <time
+                    class="updated"
+                    datetime={frontmatter.lastUpdated.toISOString()}
+                    aria-label={`Updated: ${frontmatter.lastUpdated.toLocaleDateString('en-GB', {
                         day: 'numeric',
                         month: 'long',
                         year: 'numeric',
-                    })
-                }
-            </time>
-
-            {
-                frontmatter.lastUpdated && (
-                    <time
-                        class="updated"
-                        datetime={frontmatter.lastUpdated.toISOString()}
-                        aria-label={`Updated: ${frontmatter.lastUpdated.toLocaleDateString(
-                            'en-GB',
-                            {
-                                day: 'numeric',
-                                month: 'long',
-                                year: 'numeric',
-                            },
-                        )}`}>
-                        {' + '} updated {timeAgo(frontmatter.lastUpdated)}
-                    </time>
-                )
-            }
+                    })}`}>
+                    {' + '} updated {timeAgo(frontmatter.lastUpdated)}
+                </time>
+            )}
 
             <div class="reading" aria-label={`Estimated reading time: ${readingTime} minutes`}>
-                {' / '}{readingTime} min read
+                {' / '}
+                {readingTime} min read
             </div>
         </div>
 
-        {
-            frontmatter.tags && frontmatter.tags.length > 0 && (
-                <ul class="tags" aria-label="Tags">
-                    {frontmatter.tags.map((tag: string) => (
-                        <li>
-                            <a href={`/weblog/tags/${tag}`}>{tag}</a>
-                        </li>
-                    ))}
-                </ul>
-            )
-        }
+        {frontmatter.tags && frontmatter.tags.length > 0 && (
+            <ul class="tags" aria-label="Tags">
+                {frontmatter.tags.map((tag: string) => (
+                    <li>
+                        <a href={`/weblog/tags/${tag}`}>{tag}</a>
+                    </li>
+                ))}
+            </ul>
+        )}
 
-        {
-            frontmatter.image?.url ? (
-                <figure class="feature">
-                    <img
-                        class="post-feature lbox"
-                        src={frontmatter.image.url}
-                        alt={frontmatter.image.alt ?? ''}
-                    />
-                </figure>
-            ) : null
-        }
+        {frontmatter.image?.url ? (
+            <figure class="feature">
+                <img
+                    class="post-feature lbox"
+                    src={frontmatter.image.url}
+                    alt={frontmatter.image.alt ?? ''}
+                />
+            </figure>
+        ) : null}
 
         <p class="entry-desc">{frontmatter.description}</p>
         <hr class="post-divider" />
