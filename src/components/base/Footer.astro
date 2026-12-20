@@ -1,7 +1,7 @@
 ---
 //Footer.astro
 
-import { IconTelescope, IconCopyright } from '@tabler/icons-astro';
+import { IconTelescope, IconRss } from '@tabler/icons-astro';
 ---
 
 <footer class="mono">
@@ -20,6 +20,14 @@ import { IconTelescope, IconCopyright } from '@tabler/icons-astro';
             rel="noopener noreferrer"
             aria-label="GitHub repo (opens in a new tab)">
             GitHub
+        </a>
+        <a
+            class="rss"
+            href="/rss"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Subscribe via RSS">
+            <IconRss />
         </a>
     </div>
 </footer>
@@ -41,6 +49,7 @@ import { IconTelescope, IconCopyright } from '@tabler/icons-astro';
         margin-inline: var(--offset-page-margin);
         padding-inline: var(--page-pad-x);
     }
+
     .copysign {
         font-size: var(--text-xl);
     }
@@ -57,6 +66,7 @@ import { IconTelescope, IconCopyright } from '@tabler/icons-astro';
             padding-block-start: var(--space-md);
         }
     }
+
     @media (width >= 53rem) {
         footer {
             padding-inline: 0;

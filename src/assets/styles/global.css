@@ -127,7 +127,6 @@ html[data-theme='light'] {
     --accent-bright: oklch(85% 0.05 var(--hue));
     --accent-muted: oklch(67% 0.07 var(--hue));
 }
-
 html[data-theme='dark'] {
     --text: oklch(92% 0 0);
     --text-muted: oklch(63% 0.012 var(--hue));
@@ -150,7 +149,6 @@ html[data-theme='dark'] {
 *::after {
     box-sizing: border-box;
 }
-
 * {
     margin: 0;
 }
@@ -194,6 +192,7 @@ html {
     :root {
         --transition-smooth: 0s;
     }
+
     html {
         scroll-behavior: auto;
     }

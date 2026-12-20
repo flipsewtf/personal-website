@@ -10,6 +10,7 @@ section.blog-month-group {
         font-weight: 500;
         color: var(--text-muted);
     }
+
     ul.blog-list {
         display: flex;
         flex-direction: column;
@@ -20,6 +21,7 @@ section.blog-month-group {
         margin-top: var(--space-4px);
     }
 }
+
 article.post {
     /* BLOG POSTS */
 
@@ -33,12 +35,15 @@ article.post {
     figure.image-wrapper {
         margin-inline: var(--offset-page-margin);
     }
+
     figure.feature {
         margin-block-start: var(--space-xl);
     }
+
     figure.image-wrapper {
         margin-block: var(--space-xl);
     }
+
     img {
         border-radius: var(--img-border-radius);
         width: 100%;
@@ -90,6 +95,7 @@ article.post {
         font-size: var(--text-xs);
         font-family: var(--font--mono);
     }
+
     ul.tags li {
         line-height: 1;
     }
@@ -101,6 +107,7 @@ article.post {
         border-radius: var(--radius-full);
         background-color: var(--bg-alt);
     }
+
     ul.tags a:hover {
         border-color: var(--accent-muted);
         color: var(--accent);
@@ -115,12 +122,14 @@ article.post {
     :where(* + *):not(dialog, dialog *, ul li, ol li, figure, .tags, .tags *, hr) {
         margin-block-start: var(--flow-space);
     }
+
     ol ol,
     ul ul,
     ul ol,
     ol ul {
         margin-block: calc(var(--flow-space) / 2);
     }
+
     hr {
         margin-block: var(--space-2xl);
     }

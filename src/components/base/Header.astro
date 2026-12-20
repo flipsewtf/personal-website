@@ -82,24 +82,30 @@ const isActive = (path: string) => current === path;
         font-weight: 500;
         margin-block-start: var(--space-4px);
     }
+
     nav.main {
         grid-area: links;
     }
+
     :global(button.theme-toggle) {
         grid-area: theme;
     }
+
     nav.main ul {
         display: flex;
         gap: var(--space-lg);
         font-size: var(--text-xs);
         font-weight: 500;
     }
+
     nav.main a {
         /* color: var(--text-muted); */
     }
+
     nav.main a:hover {
         /* color: var(--accent); */
     }
+
     nav.main a[aria-current='page'] {
         color: var(--text-muted);
     }
@@ -119,10 +125,12 @@ const isActive = (path: string) => current === path;
         :global(button.theme-toggle) {
             margin-inline-start: var(--space-lg);
         }
+
         p.desc {
             margin-block-start: var(--space-sm);
         }
     }
+
     @media (width >= 53rem) {
         header {
             margin-inline: 0;
