@@ -103,7 +103,7 @@
 
 @media (width >= 53rem) {
     :root {
-        --layout-content: 36.25rem;
+        --layout-content: 35rem;
         --radius-img: var(--radius-md);
         --offset-page-margin: 0;
         --img-border-radius: var(--radius-sm);
@@ -418,6 +418,7 @@ aside.sidebar {
     margin-block-start: var(--page-pad-y);
 }
 section.main-content {
+    margin-block-start: clamp(4rem, 5.41vw + 1.14rem, 6rem);
     margin-inline: auto;
     width: 100%;
 }
@@ -425,12 +426,12 @@ section.main-content {
 @media (width >= 53rem) {
     main {
         display: grid;
-        gap: clamp(4rem, 5.41vw + 1.14rem, 6rem) clamp(1.5rem, 9.46vw - 3.51rem, 5rem);
+        gap: 0 clamp(1.5rem, 9.46vw - 3.514rem, 5.75rem);
         grid-template-rows: auto 1fr;
-        grid-template-columns: minmax(15rem, 1fr) minmax(0, var(--layout-content));
+        grid-template-columns: minmax(0, var(--layout-content)) minmax(15rem, 1fr);
         grid-template-areas:
-            'sb header'
-            'sb section';
+            'header header'
+            'section sb';
     }
 
     header.top {
