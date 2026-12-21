@@ -1,6 +1,7 @@
 ---
 // guestbook.astro
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { IconWorld } from '@tabler/icons-astro';
 import { env } from 'cloudflare:workers';
 
 export const prerender = false;
@@ -53,34 +54,32 @@ const entries = results ?? [];
 <BaseLayout hasOwnTitle={false} pageTitle={pageTitle}>
     <article class="flow">
         <p>
-            This is my guestbook! I approve all entries myself — in this town we don't like bots
-            (( ˘︹˘ )
+            I approve all entries myself — in this town we don't like bots. I would love to see
+            your corner of the internet as well, so do leave a website url!
         </p>
 
         <form method="POST" class="guestbook-form flow">
-            <h2>Leave a message</h2>
+            <h2 class="sr-only">Leave a message</h2>
 
-            {
-                sent && (
-                    <p class="notice" role="status">
-                        Thanks! Your message will show up once I've approved it.
-                    </p>
-                )
-            }
-            {
-                error && (
-                    <p class="notice" role="alert">
-                        {error}
-                    </p>
-                )
-            }
+            {sent && (
+                <p class="notice" role="status">
+                    Thanks! Your message will show up once I've approved it. (●'◡'●)
+                </p>
+            )}
+            {error && (
+                <p class="notice" role="alert">
+                    {error}
+                </p>
+            )}
 
             <p>
                 <label for="gb-name">Name</label>
                 <input id="gb-name" name="name" required maxlength="60" value={name} />
             </p>
             <p>
-                <label for="gb-website">Website (optional)</label>
+                <label for="gb-website">
+                    Website (optional), start URL with <code>https://</code>
+                </label>
                 <input
                     id="gb-website"
                     name="website"
@@ -92,9 +91,12 @@ const entries = results ?? [];
             </p>
             <p>
                 <label for="gb-message">Message</label>
-                <textarea id="gb-message" name="message" required maxlength="1000" rows="5"
-                    >{message}</textarea
-                >
+                <textarea
+                    id="gb-message"
+                    name="message"
+                    required
+                    maxlength="1000"
+                    rows="5">{message}</textarea>
             </p>
             <p class="trap" aria-hidden="true">
                 <label for="gb-company">Leave this empty</label>
@@ -105,43 +107,48 @@ const entries = results ?? [];
 
         <hr />
 
-        {
-            entries.length === 0 ? (
-                <p>No messages yet.</p>
-            ) : (
-                <ul class="entries">
-                    {entries.map((entry) => (
-                        <li class="entry">
-                            <p class="meta">
-                                {entry.website && String(entry.website).startsWith('http') ? (
-                                    <a
-                                        href={String(entry.website)}
-                                        target="_blank"
-                                        rel="nofollow ugc noopener noreferrer">
-                                        {entry.name}
-                                    </a>
-                                ) : (
-                                    <strong>{entry.name}</strong>
-                                )}
-                                <span class="date mono">
-                                    {String(entry.created_at).slice(0, 10)}
-                                </span>
-                            </p>
-                            <p class="message">{entry.message}</p>
-                        </li>
-                    ))}
-                </ul>
-            )
-        }
+        {entries.length === 0 ? (
+            <p>No messages yet.</p>
+        ) : (
+            <ul class="entries">
+                {entries.map((entry) => (
+                    <li class="entry">
+                        <p class="meta">
+                            {entry.website && String(entry.website).startsWith('http') ? (
+                                <a
+                                    class="guest-name"
+                                    href={String(entry.website)}
+                                    target="_blank"
+                                    rel="nofollow ugc noopener noreferrer">
+                                    {entry.name}
+                                    <IconWorld aria-hidden="true" />
+                                </a>
+                            ) : (
+                                <span class="guest-name">{entry.name}</span>
+                            )}
+                            <span class="date mono">
+                                {String(entry.created_at).slice(0, 10)}
+                            </span>
+                        </p>
+                        <p class="message">{entry.message}</p>
+                    </li>
+                ))}
+            </ul>
+        )}
     </article>
 </BaseLayout>
 
 <style>
+    hr {
+        margin-block-start: var(--space-3xl);
+    }
+
     .guestbook-form label {
         display: block;
         margin-block-end: var(--space-4px);
         font-weight: 500;
     }
+
     input,
     textarea {
         font: inherit;
@@ -152,40 +159,67 @@ const entries = results ?? [];
         border: var(--space-1px) solid var(--border);
         border-radius: var(--radius-md);
     }
+
     button[type='submit'] {
         padding: var(--space-xs) var(--space-md);
         background: var(--bg-alt);
         border: var(--space-1px) solid var(--border);
         border-radius: var(--radius-md);
     }
+
     .notice {
         padding: var(--space-sm);
         border: var(--space-1px) solid var(--border);
         border-radius: var(--radius-md);
     }
+
     .trap {
         position: absolute;
         left: -9999px;
     }
-    .entries {
+
+    ul.entries {
         display: grid;
         gap: var(--space-lg);
     }
-    .entry {
-        padding-block-end: var(--space-lg);
-        border-block-end: var(--space-1px) solid var(--border);
+
+    li.entry {
+        background-color: var(--bg-alt);
+        border: var(--space-1px) solid var(--border);
+        padding: var(--space-md);
+        border-radius: var(--radius-sm);
     }
+
     .meta {
         display: flex;
         gap: var(--space-sm);
         align-items: baseline;
     }
+
+    .guest-name {
+        font-weight: 580;
+        font-size: var(--text-sm);
+    }
+
+    a.guest-name svg {
+        margin-inline-start: var(--space-4px);
+        vertical-align: sub;
+        height: var(--text-lg);
+        width: var(--text-lg);
+        stroke-width: 1.75;
+    }
+
     .date {
         color: var(--text-muted);
         font-size: var(--text-xs);
+        display: inline-block;
+        flex-shrink: 0;
+        font-weight: 500;
+        letter-spacing: var(--letter-spacing-md);
     }
+
     .message {
-        margin-block-start: var(--space-xs);
         white-space: pre-line;
+        word-break: break-word;
     }
 </style>
