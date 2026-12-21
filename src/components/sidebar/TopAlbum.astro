@@ -67,7 +67,7 @@ const { class: className } = Astro.props;
     }
 
     .top-album {
-        --album-size: 188px;
+        --album-size: 12rem;
         position: relative;
         width: var(--album-size);
         height: var(--album-size);
@@ -86,8 +86,8 @@ const { class: className } = Astro.props;
         padding: var(--space-xs);
         text-align: center;
         overflow: hidden;
-        border: 1px solid var(--vinyl-border);
-        border-radius: 4px;
+        border: var(--space-1px) solid var(--vinyl-border);
+        border-radius: var(--space-4px);
         background:
             linear-gradient(115deg, #0000 40%, var(--sleeve-glare) 50%, #0000 60%),
             radial-gradient(at top, var(--sleeve-glow), #0000),
@@ -126,7 +126,6 @@ const { class: className } = Astro.props;
             0 0;
         transform: perspective(800px) rotateX(0deg);
     }
-
     .title {
         font-size: var(--text-lg);
         font-stretch: 75%;
@@ -136,24 +135,22 @@ const { class: className } = Astro.props;
     }
 
     .artist {
-        font-family: var(--font-family--mono);
+        font-family: var(--font--mono);
         font-size: var(--text-xs);
         font-weight: 500;
     }
-
     .top-album:hover .title,
     .top-album:hover .artist {
         color: var(--text-muted);
     }
-
     .record {
-        --record-size: calc(var(--album-size) - 8px);
+        --record-size: calc(var(--album-size) - var(--space-4px) * 2);
         position: absolute;
         top: 0;
         left: 0;
         z-index: 0;
         width: var(--record-size);
-        margin-block-start: 4px;
+        margin-block-start: var(--space-4px);
         aspect-ratio: 1;
         border-radius: 50%;
         background:
@@ -164,7 +161,7 @@ const { class: className } = Astro.props;
                 var(--vinyl-groove) 4px,
                 var(--vinyl-base) 5px
             );
-        translate: 4px;
+        translate: var(--space-4px);
         transition:
             translate var(--transition-ease),
             transform var(--transition-ease);
@@ -180,7 +177,7 @@ const { class: className } = Astro.props;
         width: calc(33.3% - 10px);
         aspect-ratio: 1;
         border-radius: 50%;
-        border: solid 1px color-mix(in srgb, var(--vinyl-label) 63%, var(--bg) 37%);
+        border: solid var(--space-1px) color-mix(in srgb, var(--vinyl-label) 63%, var(--bg) 37%);
         background: var(--bg);
         box-shadow:
             0 0 0 6px var(--vinyl-label),
@@ -188,20 +185,21 @@ const { class: className } = Astro.props;
     }
 
     .top-album:hover .record {
-        translate: calc((var(--album-size) + 8px) / 2.25);
+        translate: calc((var(--album-size) + var(--space-4px) * 2) / 2.5);
         transform: perspective(800px) rotateX(0deg);
     }
 
     .shelf {
         position: absolute;
         top: var(--album-size);
-        left: -12px;
-        width: calc(100% + 24px);
-        height: 18px;
+        left: -0.75rem;
+        width: calc(100% + 1.5rem);
+        height: 1.125rem;
         background:
             linear-gradient(0deg, var(--shelf) 51%, var(--shelf-highlight) 100%), var(--shelf);
         will-change: transform;
-        border-radius: 4px 4px 6px 6px;
+        border-radius: var(--space-4px) var(--space-4px) calc(var(--space-3px) * 2)
+            calc(var(--space-3px) * 2);
         z-index: -1;
     }
 
@@ -210,20 +208,18 @@ const { class: className } = Astro.props;
         content: '';
         position: absolute;
         bottom: 100%;
-        width: 4px;
-        height: 8px;
+        width: 0.25rem;
+        height: 0.5rem;
         background-color: color-mix(in oklch, var(--shelf) 45%, var(--shelf-highlight) 55%);
         transform: perspective(2px) rotateX(7deg) rotateY(0);
-        border-radius: 1px 1px 0 0;
-        margin-bottom: 1px;
+        border-radius: var(--space-1px) var(--space-1px) 0 0;
+        margin-bottom: var(--space-1px);
     }
-
     .shelf::before {
-        left: 6px;
+        left: 0.375rem;
     }
-
     .shelf::after {
-        right: 6px;
+        right: 0.375rem;
     }
 </style>
 
