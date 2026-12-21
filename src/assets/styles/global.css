@@ -2,7 +2,6 @@
    FONT FACES
 ========================================= */
 
-/* TBA: vinyl rem to px. guestbook messages. svg next to names with websites */
 @font-face {
     font-family: 'Inconsolata';
     font-style: normal;
@@ -76,7 +75,7 @@
     --radius-full: 9999px;
     /* ----- FONT SIZE */
     --text-xs: 0.8125rem;
-    --text-sm: 0.9375rem;
+    --text-sm: 0.875rem;
     --text-base: 1rem;
     --text-lg: 1.125rem;
     --text-xl: 1.25rem;
@@ -241,9 +240,10 @@ code,
 }
 
 svg {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.375rem;
+    height: 1.375rem;
     transition: var(--transition-smooth);
+    stroke-width: 1.75;
 }
 
 ::selection {
