@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import '@/assets/styles/weblog.css';
 
-const pageTitle = 'Log';
+const pageTitle = 'Weblog';
 
 const allPosts = (await getCollection('blog')).sort(
     (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),

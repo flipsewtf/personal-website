@@ -25,8 +25,8 @@ const isActive = (path: string) => current === path;
                 </a>
             </li>
             <li>
-                <a href="/weblog" aria-current={isActive('/weblog') ? 'page' : undefined}>
-                    Log
+                <a href="/guestbook" aria-current={isActive('/guestbook') ? 'page' : undefined}>
+                    Guestbook
                 </a>
             </li>
 
@@ -34,7 +34,8 @@ const isActive = (path: string) => current === path;
                 <NavDropdown
                     label="Me"
                     items={[
-                        { href: '/about', label: 'Omg bio' },
+                        { href: '/about', label: 'Bio' },
+                        { href: '/weblog', label: 'Weblog' },
                         { href: '/uses', label: 'Uses' },
                     ]}
                 />
