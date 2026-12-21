@@ -10,7 +10,7 @@ const { class: className } = Astro.props;
 <div class="top-wrapper">
     <h2>
         <span>
-            <span class="month"></span>'s top record
+            <span class="month"></span>'s record
         </span>
     </h2>
 
@@ -32,12 +32,10 @@ const { class: className } = Astro.props;
         --shelf-highlight: oklch(96.5% 0 350.77 / 0.89);
         --shelf: oklch(82% 0.01 30);
         --vinyl-border: oklch(85% 0.06 290 / 0.4);
-
         --vinyl-veil: oklch(0.92 0.009 339.14 / 0.7);
         --vinyl-base: oklch(0.89 0.009 339.14);
         --vinyl-groove: oklch(75% 0.05 339.14);
         --vinyl-label: oklch(81% 0.012 330);
-
         --sleeve-glare: oklch(100% 0 0 / 0.5);
         --sleeve-glow: oklch(95% 0 0 / 0.5);
         --sleeve-pink: oklch(85% 0.08 330 / 0.3);
@@ -51,14 +49,11 @@ const { class: className } = Astro.props;
     :global(html[data-theme='dark']) {
         --shelf-highlight: oklch(52% 0.02 30);
         --shelf: oklch(29.5% 0.01 30);
-
         --vinyl-border: oklch(55% 0.01 330 / 0.16);
-
         --vinyl-veil: oklch(23% 0.005 330 / 0.7);
         --vinyl-base: oklch(33% 0.005 330);
         --vinyl-groove: oklch(50% 0.005 60);
         --vinyl-label: oklch(45% 0.005 330);
-
         --sleeve-glare: oklch(100% 0 0 / 0.08);
         --sleeve-glow: oklch(100% 0 0 / 0.06);
         --sleeve-pink: oklch(35% 0.1 330 / 0.2);
@@ -74,8 +69,8 @@ const { class: className } = Astro.props;
         position: relative;
         width: var(--album-size);
         height: var(--album-size);
-        margin-inline-start: 12px;
-        margin-block-end: 18px;
+        margin-inline-start: 0.75rem;
+        margin-block-end: 1.125rem;
     }
 
     .info {
@@ -232,9 +227,16 @@ const { class: className } = Astro.props;
 
 <script>
     const KEY = 'top-album-month';
-    const MAX_AGE = 60 * 60 * 1000; // reuse saved data for 1 hour
+    const MAX_AGE = 60 * 60 * 1000; // rreuse saved data for 1 hour
 
     type Data = { month: string; title: string; artist: string };
+
+    type ListenBrainzResponse = {
+        payload: {
+            from_ts?: number;
+            release_groups?: { release_group_name: string; artist_name: string }[];
+        };
+    };
 
     function setText(selector: string, text: string) {
         const el = document.querySelector<HTMLElement>(selector);
@@ -275,7 +277,7 @@ const { class: className } = Astro.props;
                 return;
             }
 
-            const { payload } = await res.json();
+            const { payload } = (await res.json()) as ListenBrainzResponse;
             const album = payload.release_groups?.[0];
 
             if (!album) {

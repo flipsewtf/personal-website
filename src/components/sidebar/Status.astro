@@ -1,24 +1,72 @@
 ---
-// Status.astro
+import {
+    IconSeedling,
+    IconDeviceTvOld,
+    IconDeviceGamepad2,
+    IconDisc,
+} from '@tabler/icons-astro';
+
+const statuses = [
+    { icon: IconDisc, text: 'Kate Stephenson, Medium Build, Phoebe Bridgers' },
+    { icon: IconDeviceTvOld, text: 'Critial Role C3' },
+    { icon: IconDeviceGamepad2, text: 'Coral Island' },
+];
 ---
 
 <div>
-    <h2>Status</h2>
+    <h2>
+        <IconSeedling aria-hidden="true" /> Currently
+    </h2>
 
-    <div class="mood-wrap">
-        Feeling: {''}
-        <a href="https://www.imood.com/users/flipse">
-            <img
-                src="https://moods.imood.com/display/uname-flipse/fg-777777/trans-1/imood.gif"
-                alt="The current mood of flipse at www.imood.com"
-            />
-        </a>
-    </div>
+    <a href="https://www.imood.com/users/flipse">
+        <img
+            class="imood"
+            src="https://moods.imood.com/display/uname-flipse/fg-898989/trans-1/imood.gif"
+            alt="The current mood of flipse at www.imood.com"
+        />
+    </a>
+
+    <ul class="status-list">
+        {statuses.map(({ icon: Icon, text }) => (
+            <li>
+                <Icon aria-hidden="true" />
+                <span>{text}</span>
+            </li>
+        ))}
+    </ul>
+
     <p>
-        View my{' '}
+        More at{' '}
         <a class="prose-link" href="/now">
             Now
-        </a>{' '}
-        page.
+        </a>
+        .
     </p>
 </div>
+
+<style>
+    .status-list {
+        display: grid;
+        gap: calc(0.75 * var(--space-sm));
+        margin-block: var(--space-md);
+    }
+
+    .status-list li {
+        display: flex;
+        align-items: start;
+        gap: var(--space-xs);
+        line-height: var(--leading-sub);
+    }
+
+    .status-list li > :global(svg) {
+        flex-shrink: 0;
+        color: var(--accent);
+    }
+
+    img.imood {
+        background-color: var(--bg-alt);
+        padding: var(--space-3px);
+        border: var(--space-1px) solid var(--border);
+        border-radius: var(--radius-sm);
+    }
+</style>

@@ -1,20 +1,46 @@
 ---
 import Status from '@/components/sidebar/Status.astro';
-import TopAlbum from '@/components/sidebar/TopAlbum.astro';
 import Socials from '@/components/sidebar/Socials.astro';
+import TopAlbum from '@/components/sidebar/TopAlbum.astro';
+import { IconRss } from '@tabler/icons-astro';
 ---
 
 <div class="sidebar-wrapper">
     <Status />
+    <hr class="sidebar-divi" aria-hidden="true" />
     <TopAlbum />
+    <hr class="sidebar-divi" aria-hidden="true" />
     <Socials />
+    <hr class="sidebar-divi" aria-hidden="true" />
+    <div>
+        <h2>
+            <IconRss class="margin-rss" aria-hidden="true" /> RSS
+        </h2>
+        <p>
+            My Log is available via{' '}
+            <a
+                class="rss prose-link"
+                href="/rss"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Subscribe via RSS">
+                RSS
+            </a>
+            . It's <em>one</em> way to keep up with this town.
+        </p>
+    </div>
 </div>
 
 <style>
     .sidebar-wrapper {
+        font-size: var(--text-sm);
         display: flex;
         flex-direction: column;
-        gap: var(--space-lg);
+        gap: var(--space-xl);
+    }
+
+    hr.sidebar-divi {
+        margin-block: 0;
     }
 
     :global(.sidebar-wrapper h2) {
@@ -22,10 +48,21 @@ import Socials from '@/components/sidebar/Socials.astro';
         margin-block-end: var(--space-md);
         display: flex;
         align-items: center;
-        gap: var(--space-md);
+        gap: var(--space-xs);
+        line-height: 1;
+    }
+
+    :global(.sidebar-wrapper h2 svg) {
+        height: 1em;
+        width: 1em;
+        color: var(--text-muted);
     }
 
     :global(.sidebar-wrapper p) {
         font-size: var(--text-sm);
+    }
+
+    .margin-rss {
+        margin-block-end: var(--space-2px);
     }
 </style>
