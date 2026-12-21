@@ -2,16 +2,29 @@
 import {
     IconBrandTumblr,
     IconBrandBluesky,
-    IconBrandThreads,
     IconBrandDiscord,
     IconDisc,
+    IconBrandMetabrainz,
+    IconLink,
 } from '@tabler/icons-astro';
 ---
 
 <section class="connect">
-    <h2>Socials</h2>
+    <h2>
+        <IconLink aria-hidden="true" /> Socials
+    </h2>
     <nav class="socials mono" aria-label="Social links">
         <ul>
+            <li>
+                <a
+                    href="https://discord.com/users/910190469726740480"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Discord (opens in a new tab)">
+                    <IconBrandDiscord aria-hidden="true" /> Discord
+                </a>
+            </li>
+
             <li>
                 <a
                     href="https://bsky.app/profile/flipse.town"
@@ -27,17 +40,7 @@ import {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Tumblr (opens in a new tab)">
-                    <IconBrandTumblr /> Tumblr
-                </a>
-            </li>
-
-            <li>
-                <a
-                    href="https://discord.com/users/910190469726740480"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Discord (opens in a new tab)">
-                    <IconBrandDiscord aria-hidden="true" /> Discord
+                    <IconBrandTumblr aria-hidden="true" /> Tumblr
                 </a>
             </li>
             <li>
@@ -51,11 +54,11 @@ import {
             </li>
             <li>
                 <a
-                    href="https://www.threads.com/@flipse.jpg"
+                    href="https://listenbrainz.org/user/flipse/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Threads (opens in a new tab)">
-                    <IconBrandThreads aria-hidden="true" /> Threads
+                    aria-label="listenbrainz.org (opens in a new tab)">
+                    <IconBrandMetabrainz aria-hidden="true" /> listenBrainz
                 </a>
             </li>
         </ul>
@@ -66,6 +69,7 @@ import {
         display: inline-flex;
         gap: var(--space-md) var(--space-lg);
         flex-wrap: wrap;
+        width: 100%;
     }
 
     nav.socials li {
@@ -91,5 +95,17 @@ import {
         height: 1.25rem;
         width: 1.25rem;
         margin-block-end: var(--space-1px);
+    }
+
+    @media (width >= 53rem) {
+        nav.socials ul {
+            gap: var(--space-sm);
+            flex-direction: column;
+        }
+        nav.socials a {
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            width: 100%;
+        }
     }
 </style>

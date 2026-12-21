@@ -1,5 +1,6 @@
 ---
-// TopAlbum.astro
+import { IconMusicHeart } from '@tabler/icons-astro';
+
 interface Props {
     class?: string;
 }
@@ -9,6 +10,7 @@ const { class: className } = Astro.props;
 
 <div class="top-wrapper">
     <h2>
+        <IconMusicHeart aria-hidden="true" />
         <span>
             <span class="month"></span>'s record
         </span>
