@@ -1,32 +1,21 @@
-# flipse.town
+# Flipse.town
 
-This is my corner of the internet. It's also me leaning into my early noughties blog days ~~because I broke up with Tumblr~~.
+This is my corner of the internet. It's also me leaning into my early noughties blog days.
 
-### Help for brain
+Have a look at [flipse.town](https://flipse.town).
 
-#### Commands
+---
 
-| Command           | What it does                             |
-| ----------------- | ---------------------------------------- |
-| `npm run dev`     | Start the dev server at `localhost:4321` |
-| `npm run build`   | Build the site for deployment            |
-| `npm run preview` | Preview the production build locally     |
-| `rm -r -fo dist`  | Delete the build folder                  |
+- :hammer_and_wrench: Written in `.astro`, `.html`, `.css`, `.js`, `.ts`, `.json`
+- [Astro](https://astro.build) for the pages
+- [Cloudflare Workers](https://workers.cloudflare.com) to host it. Most pages are plain files, and the guestbook runs on request.
+- [Cloudflare D1](https://developers.cloudflare.com/d1/) for the guestbook messages
+- [Tabler](https://tabler.io/) used for icons.
 
-#### Vite cache
+## Using this
 
-If something looks broken and shouldn't be, clear Vite's cache:
+You're welcome to read the code and get inspired by it. Please don't copy the site as it is. If you'd like to reuse something, ask me first.
 
-```powershell
-rm -r -fo node_modules/.vite
-```
+(I don't bite! let's be friends :eyes:)
 
-#### Timestamps
-
-Always include the timezone offset in frontmatter dates because Astro uses it to sort
-and display dates correctly.
-
-| Season        | Offset   | Example                     |
-| ------------- | -------- | --------------------------- |
-| Winter (CET)  | `+01:00` | `2025-12-08T13:30:00+01:00` |
-| Summer (CEST) | `+02:00` | `2025-06-08T13:30:00+02:00` |
+© 2026 Flipse. All rights reserved.
