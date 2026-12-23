@@ -1,4 +1,5 @@
 ---
+import Status from '@/components/sidebar/Status.astro';
 import Currently from '@/components/sidebar/Currently.astro';
 import Socials from '@/components/sidebar/Socials.astro';
 import TopAlbum from '@/components/sidebar/TopAlbum.astro';
@@ -6,8 +7,9 @@ import { IconRss } from '@tabler/icons-astro';
 ---
 
 <div class="sidebar-wrapper">
+    <Status />
+    <hr class="sidebar-divi" aria-hidden="true" />
     <Currently />
-
     <hr class="sidebar-divi" aria-hidden="true" />
     <Socials />
     <hr class="sidebar-divi" aria-hidden="true" />
@@ -48,8 +50,22 @@ import { IconRss } from '@tabler/icons-astro';
         gap: var(--space-xl);
     }
 
-    hr.sidebar-divi {
+    :global(hr.sidebar-divi) {
         margin-block: 0;
+    }
+
+    :global(.small-divi) {
+        width: 30%;
+        height: var(--space-1px);
+        background-image: repeating-linear-gradient(
+            to left,
+            var(--bg-lines) 0 3px,
+            transparent 3px 5px
+        );
+        background-position: top;
+        background-repeat: no-repeat;
+        background-size: auto 1px;
+        margin-block: var(--space-xs);
     }
 
     :global(.sidebar-wrapper h2) {

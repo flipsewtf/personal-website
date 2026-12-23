@@ -1,0 +1,39 @@
+---
+import { IconFeather } from '@tabler/icons-astro';
+---
+
+<div>
+    <h2>
+        <IconFeather aria-hidden="true" /> Status
+    </h2>
+
+    <div id="statuscafe">
+        <div id="statuscafe-username"></div>
+        <div id="statuscafe-content"></div>
+    </div>
+
+    <script
+        is:inline
+        data-astro-rerun
+        src="https://status.cafe/current-status.js?name=flipse"
+        defer></script>
+</div>
+
+<style>
+    #statuscafe-content {
+        margin-block-start: var(--space-xs);
+        line-height: var(--leading-sub);
+    }
+
+    #statuscafe-username {
+        font-family: var(--font--mono);
+        font-size: var(--text-xs);
+        color: var(--text-muted);
+
+        a {
+            font-family: var(--font--body);
+            font-weight: 500;
+            font-size: var(--text-sm);
+        }
+    }
+</style>

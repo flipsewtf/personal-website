@@ -6,7 +6,7 @@ import {
     IconDisc,
 } from '@tabler/icons-astro';
 
-const statuses = [
+const activities = [
     { icon: IconDisc, text: 'Kate Stephenson, Medium Build, Phoebe Bridgers' },
     { icon: IconDeviceTvOld, text: 'Critial Role C3' },
     { icon: IconDeviceGamepad2, text: 'Coral Island' },
@@ -15,16 +15,8 @@ const statuses = [
 
 <div>
     <h2>
-        <IconSeedling aria-hidden="true" /> Status
+        <IconSeedling aria-hidden="true" /> Currently
     </h2>
-
-    <a href="https://www.imood.com/users/flipse" data-tooltip="imood.com">
-        <img
-            class="imood"
-            src="https://moods.imood.com/display/uname-flipse/fg-898989/trans-1/imood.gif"
-            alt="The current mood of flipse at www.imood.com"
-        />
-    </a>
 
     <div id="statuscafe">
         <div id="statuscafe-username"></div>
@@ -36,10 +28,15 @@ const statuses = [
         data-astro-rerun
         src="https://status.cafe/current-status.js?name=flipse"
         defer></script>
-
-    <ul class="status-list">
-        <li></li>
-        {statuses.map(({ icon: Icon, text }) => (
+    <a href="https://www.imood.com/users/flipse" data-tooltip="imood.com">
+        <img
+            class="imood"
+            src="https://moods.imood.com/display/uname-flipse/fg-898989/trans-1/imood.gif"
+            alt="The current mood of flipse at www.imood.com"
+        />
+    </a>
+    <ul class="activity-list">
+        {activities.map(({ icon: Icon, text }) => (
             <li>
                 <Icon aria-hidden="true" />
                 <span>{text}</span>
@@ -57,20 +54,20 @@ const statuses = [
 </div>
 
 <style>
-    .status-list {
+    .activity-list {
         display: grid;
-        gap: calc(0.75 * var(--space-sm));
-        margin-block: var(--space-md);
+        gap: var(--space-xs);
+        margin-block: var(--space-xs) var(--space-md);
     }
 
-    .status-list li {
+    .activity-list li {
         display: flex;
         align-items: start;
         gap: var(--space-xs);
         line-height: var(--leading-sub);
     }
 
-    .status-list li > :global(svg) {
+    .activity-list li > :global(svg) {
         flex-shrink: 0;
         color: var(--accent);
     }
@@ -80,5 +77,22 @@ const statuses = [
         padding: var(--space-3px);
         border: var(--space-1px) solid var(--border);
         border-radius: var(--radius-sm);
+    }
+
+    #statuscafe-content {
+        margin-block-start: var(--space-xs);
+        line-height: var(--leading-sub);
+    }
+
+    #statuscafe-username {
+        font-family: var(--font--mono);
+        font-size: var(--text-xs);
+        color: var(--text-muted);
+
+        a {
+            font-family: var(--font--body);
+            font-weight: 500;
+            font-size: var(--text-sm);
+        }
     }
 </style>
