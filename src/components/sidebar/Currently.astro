@@ -15,7 +15,7 @@ const statuses = [
 
 <div>
     <h2>
-        <IconSeedling aria-hidden="true" /> Currently
+        <IconSeedling aria-hidden="true" /> Status
     </h2>
 
     <a href="https://www.imood.com/users/flipse" data-tooltip="imood.com">
@@ -26,7 +26,19 @@ const statuses = [
         />
     </a>
 
+    <div id="statuscafe">
+        <div id="statuscafe-username"></div>
+        <div id="statuscafe-content"></div>
+    </div>
+
+    <script
+        is:inline
+        data-astro-rerun
+        src="https://status.cafe/current-status.js?name=flipse"
+        defer></script>
+
     <ul class="status-list">
+        <li></li>
         {statuses.map(({ icon: Icon, text }) => (
             <li>
                 <Icon aria-hidden="true" />
@@ -36,7 +48,7 @@ const statuses = [
     </ul>
 
     <p>
-        More at{' '}
+        I depth at{' '}
         <a class="prose-link" href="/now">
             Now
         </a>

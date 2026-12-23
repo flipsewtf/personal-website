@@ -1,38 +1,58 @@
 ---
-const lastTended = '2026-12-20';
-
-const lastTendedDisplay = new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-}).format(new Date(lastTended));
 ---
 
 <h2>
     Housekeeping <span class="mono">(changelog)</span>
 </h2>
-<p class="last mono">
-    Last update: <time datetime={lastTended}>{lastTendedDisplay}</time>
-</p>
 
-<p>
-    <time class="date-inline mono">20 December 2026</time>: Guestbook is finally up! My colophon
-    is very sparse, I'll be tending to that one next. tba: a11y for my `currently` section.
-</p>
+<ul class="changelog" role="list">
+    <li>
+        <time class="date-inline mono" datetime="2026-12-23">
+            23 Dec 2026
+        </time>
+        <span>Testing some hit counters. added status cafe and imood.</span>
+    </li>
+
+    <li>
+        <time class="date-inline mono" datetime="2026-12-20">
+            20 Dec 2026
+        </time>
+        <span>
+            Guestbook is finally up! My colophon is very sparse, I'll be tending to that one
+            next. tba: a11y for my `currently` section.
+        </span>
+    </li>
+</ul>
 
 <style>
     h2 span {
         font-size: var(--text-xs);
         color: var(--text-muted);
     }
+    .changelog li {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-xs);
+        margin-block-end: var(--space-xs);
+    }
 
-    .last {
-        font-size: var(--text-sm);
-        color: var(--text-muted);
+    @media (width < 37rem) {
+        .changelog li {
+            flex-direction: column;
+            margin-block-end: var(--space-md);
+        }
     }
 
     .date-inline {
+        flex-shrink: 0;
         font-weight: 600;
+        font-size: var(--text-xs);
+        color: var(--text-muted);
+        background-color: var(--bg-alt);
+        border: var(--space-1px) solid var(--border);
+        padding: var(--space-3px) var(--space-xs);
+        border-radius: var(--radius-sm);
+        margin-inline-end: var(--space-xs);
+        display: inline-block;
     }
 </style>
