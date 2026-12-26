@@ -92,6 +92,8 @@
     /* ----- LINKS */
     --transition-smooth: 0.12s cubic-bezier(0.25, 0.8, 0.3, 1);
     --transition-ease: 0.25s cubic-bezier(0, 0, 0, 0.63);
+    --transition-linear-slow: 4s linear;
+    --transition-linear-fast: 0.8s linear;
     /* ----- LAYOUT */
     --layout-max: 64rem;
     --layout-sidebar-gap: 3rem;
@@ -190,6 +192,9 @@ html {
 @media (prefers-reduced-motion: reduce) {
     :root {
         --transition-smooth: 0s;
+        --transition-ease: 0s;
+        --transition-linear-slow: 0s;
+        --transition-linear-fast: 0s;
     }
 
     html {
