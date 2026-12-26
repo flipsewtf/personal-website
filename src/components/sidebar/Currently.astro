@@ -7,9 +7,9 @@ import {
 } from '@tabler/icons-astro';
 
 const activities = [
-    { icon: IconDisc, text: 'Kate Stephenson, Medium Build, Phoebe Bridgers' },
-    { icon: IconDeviceTvOld, text: 'Critial Role C3' },
-    { icon: IconDeviceGamepad2, text: 'Coral Island' },
+    { icon: IconDisc, label: 'Listening to', text: 'Loading…', nowPlaying: true },
+    { icon: IconDeviceTvOld, label: 'Watching', text: 'Critial Role C3' },
+    { icon: IconDeviceGamepad2, label: 'Playing', text: 'Coral Island' },
 ];
 ---
 
@@ -18,16 +18,6 @@ const activities = [
         <IconSeedling aria-hidden="true" /> Currently
     </h2>
 
-    <div id="statuscafe">
-        <div id="statuscafe-username"></div>
-        <div id="statuscafe-content"></div>
-    </div>
-
-    <script
-        is:inline
-        data-astro-rerun
-        src="https://status.cafe/current-status.js?name=flipse"
-        defer></script>
     <a href="https://www.imood.com/users/flipse" data-tooltip="imood.com">
         <img
             class="imood"
@@ -36,10 +26,11 @@ const activities = [
         />
     </a>
     <ul class="activity-list">
-        {activities.map(({ icon: Icon, text }) => (
-            <li>
+        {activities.map(({ icon: Icon, label, text, nowPlaying }) => (
+            <li hidden={nowPlaying} data-now-playing={nowPlaying ? '' : undefined}>
                 <Icon aria-hidden="true" />
-                <span>{text}</span>
+                <span class="sr-only">{label}:</span>
+                <span class="text">{text}</span>
             </li>
         ))}
     </ul>
@@ -71,28 +62,49 @@ const activities = [
         flex-shrink: 0;
         color: var(--accent);
     }
+    svg.tabler-icon-disc {
+        animation: spin var(--transition-linear-slow) infinite;
+    }
 
+    @keyframes spin {
+        to {
+            rotate: 360deg;
+        }
+    }
+    .activity-list li[hidden] {
+        display: none;
+    }
     img.imood {
         background-color: var(--bg-alt);
         padding: var(--space-3px);
         border: var(--space-1px) solid var(--border);
         border-radius: var(--radius-sm);
     }
-
-    #statuscafe-content {
-        margin-block-start: var(--space-xs);
-        line-height: var(--leading-sub);
-    }
-
-    #statuscafe-username {
-        font-family: var(--font--mono);
-        font-size: var(--text-xs);
-        color: var(--text-muted);
-
-        a {
-            font-family: var(--font--body);
-            font-weight: 500;
-            font-size: var(--text-sm);
-        }
-    }
 </style>
+
+<script>
+    type PlayingNow = {
+        payload: {
+            listens?: { track_metadata: { track_name: string; artist_name: string } }[];
+        };
+    };
+
+    document.addEventListener('astro:page-load', async () => {
+        const item = document.querySelector<HTMLElement>('[data-now-playing]');
+        const text = item?.querySelector<HTMLElement>('.text');
+        if (!item || !text) return;
+
+        try {
+            const res = await fetch('https://api.listenbrainz.org/1/user/flipse/playing-now');
+            const data = res.ok ? ((await res.json()) as PlayingNow) : null;
+            const track = data?.payload.listens?.[0]?.track_metadata;
+
+            if (track) {
+                text.textContent = `${track.track_name} — ${track.artist_name}`;
+                item.hidden = false;
+            }
+        } catch (e) {
+            console.error('Failed to fetch ListenBrainz playing now:', e);
+        }
+    });
+</script>
