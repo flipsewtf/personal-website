@@ -37,3 +37,26 @@ import { IconFeather } from '@tabler/icons-astro';
         }
     }
 </style>
+
+<script>
+    const KEY = 'statuscafe-html';
+
+    // The old page is still on screen: save the filled-in status
+    document.addEventListener('astro:before-swap', () => {
+        const box = document.querySelector('#statuscafe');
+        if (box?.textContent?.trim()) {
+            try {
+                sessionStorage.setItem(KEY, box.innerHTML);
+            } catch {}
+        }
+    });
+
+    // The new page is swapped in but not drawn yet: put it back
+    document.addEventListener('astro:after-swap', () => {
+        const box = document.querySelector('#statuscafe');
+        try {
+            const saved = sessionStorage.getItem(KEY);
+            if (box && saved) box.innerHTML = saved;
+        } catch {}
+    });
+</script>
