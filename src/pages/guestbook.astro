@@ -77,9 +77,7 @@ const entries = results ?? [];
                 <input id="gb-name" name="name" required maxlength="60" value={name} />
             </p>
             <p>
-                <label for="gb-website">
-                    Website (optional), start URL with <code>https://</code>
-                </label>
+                <label for="gb-website">Website (optional)</label>
                 <input
                     id="gb-website"
                     name="website"
@@ -223,3 +221,18 @@ const entries = results ?? [];
         word-break: break-word;
     }
 </style>
+<script>
+    function setupWebsiteField() {
+        const input = document.querySelector<HTMLInputElement>('#gb-website');
+        if (!input) return;
+
+        input.addEventListener('focus', () => {
+            if (!input.value) input.value = 'https://';
+        });
+        input.addEventListener('blur', () => {
+            if (input.value === 'https://') input.value = '';
+        });
+    }
+
+    document.addEventListener('astro:page-load', setupWebsiteField);
+</script>
